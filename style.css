@@ -1,0 +1,235 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #17191c;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+}
+
+/* Верхняя панель */
+
+.topbar {
+    height: 76px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #34373b;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mark {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #777d84;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.logo-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.logo-subtitle {
+    margin-top: 4px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #888e96;
+}
+
+/* Переключатель режимов */
+
+.navigation {
+    display: flex;
+    gap: 8px;
+}
+
+.mode-button {
+    background: transparent;
+    color: #92979e;
+    border: 1px solid transparent;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.mode-button:hover {
+    color: white;
+}
+
+.mode-button.active {
+    color: white;
+    border-color: #686e76;
+    background: #292d32;
+}
+
+.topbar-info {
+    color: #777d84;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* Основная рабочая область */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    height: calc(100vh - 76px);
+}
+
+/* Боковая панель */
+
+.sidebar {
+    padding: 36px 30px;
+    border-right: 1px solid #34373b;
+    display: flex;
+    flex-direction: column;
+}
+
+.section-label {
+    font-size: 10px;
+    color: #92979e;
+    letter-spacing: 2px;
+}
+
+.sidebar h1 {
+    font-size: 36px;
+    font-weight: 400;
+    margin: 28px 0 12px;
+}
+
+.description {
+    color: #92979e;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.divider {
+    height: 1px;
+    background: #34373b;
+    margin: 30px 0;
+}
+
+.stat-block {
+    margin-bottom: 27px;
+}
+
+.stat-label {
+    color: #777d84;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.stat-value {
+    font-size: 16px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #777d84;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #91aa83;
+    margin-right: 6px;
+}
+
+/* Область визуализации */
+
+.map-area {
+    position: relative;
+    background: #202428;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.map-placeholder {
+    text-align: center;
+    padding: 20px;
+}
+
+.placeholder-symbol {
+    font-size: 100px;
+    color: #343a40;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.map-placeholder h2 {
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.map-placeholder p {
+    font-size: 13px;
+    color: #858c94;
+    line-height: 1.6;
+}
+
+.map-credit {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    color: #777d84;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* Адаптация для небольших экранов */
+
+@media (max-width: 700px) {
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .topbar-info {
+        display: none;
+    }
+
+    .mode-button {
+        padding: 9px 10px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .sidebar {
+        padding: 25px;
+        border-right: none;
+        border-bottom: 1px solid #34373b;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .map-area {
+        min-height: 450px;
+    }
+}
