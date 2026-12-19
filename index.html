@@ -4,10 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Евпатория — городская застройка</title>
+
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link
+        href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css"
+        rel="stylesheet"
+    >
 </head>
+
 <body>
 
     <header class="topbar">
@@ -44,7 +50,9 @@
 
             <div class="stat-block">
                 <div class="stat-label">ТЕРРИТОРИЯ ИССЛЕДОВАНИЯ</div>
-                <div class="stat-value">Евпатория</div>
+                <select id="district-select">
+                <option value="all">Вся Евпатория</option>
+                </select>
             </div>
 
             <div class="stat-block">
@@ -63,23 +71,15 @@
             </div>
         </aside>
 
-        <section class="map-area" id="visualization">
-
-            <div class="map-placeholder">
-                <div class="placeholder-symbol">E</div>
-                <h2 id="visualization-title">Карта городской застройки</h2>
-                <p id="visualization-description">
-                    Здесь появятся контуры всех зданий Евпатории
-                </p>
-            </div>
-
-            <div class="map-credit">
-                EVPA­TORIA · URBAN BUILDINGS
-            </div>
-
-        </section>
+       <section class="map-area" id="visualization">
+    <div id="map"></div>
+    <div id="sorted-view"></div>
+    <div class="map-credit">...</div>
+</section>
 
     </main>
-
+<script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@turf/turf@7/turf.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

@@ -233,3 +233,31 @@ body {
         min-height: 450px;
     }
 }
+#map {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+}
+#district-select {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    color: #e5e7eb;
+    background: #252a31;
+    border: 1px solid #414852;
+    border-radius: 5px;
+    font-size: 13px;
+    outline: none;
+}
+
+#district-select:focus {
+    border-color: #8296ad;
+}
+#sorted-view {
+    display: none;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    overflow: auto;
+    background: #171c22;
+}
