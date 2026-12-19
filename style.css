@@ -50,7 +50,7 @@ body {
     color: #888e96;
 }
 
-/* Переключатель режимов */
+/* Навигация */
 
 .navigation {
     display: flex;
@@ -77,13 +77,18 @@ body {
     background: #292d32;
 }
 
+.mode-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
 .topbar-info {
     color: #777d84;
     font-size: 10px;
     letter-spacing: 1.5px;
 }
 
-/* Основная рабочая область */
+/* Рабочая область */
 
 .workspace {
     display: grid;
@@ -156,39 +161,85 @@ body {
     margin-right: 6px;
 }
 
-/* Область визуализации */
+/* Область карты */
 
 .map-area {
     position: relative;
     background: #202428;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     overflow: hidden;
+    min-width: 0;
 }
 
-.map-placeholder {
+#map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* SVG с контурами зданий */
+
+#animation-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    overflow: visible;
+    pointer-events: none;
+    display: block;
+}
+
+/* Режим сортировки */
+
+.map-area.sorted-mode {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sorted-mode #map {
+    visibility: hidden;
+}
+
+.sorted-mode #animation-layer {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-shrink: 0;
+}
+
+/* Режим Shares */
+
+#shares-view {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
     text-align: center;
-    padding: 20px;
+    background: #171c22;
+}
+
+#shares-view h2 {
+    font-size: 19px;
+    font-weight: 400;
+}
+
+#shares-view p {
+    font-size: 13px;
+    color: #858c94;
 }
 
 .placeholder-symbol {
     font-size: 100px;
     color: #343a40;
     font-weight: bold;
-    margin-bottom: 15px;
 }
 
-.map-placeholder h2 {
-    font-size: 19px;
-    font-weight: 400;
-}
-
-.map-placeholder p {
-    font-size: 13px;
-    color: #858c94;
-    line-height: 1.6;
-}
+/* Подпись */
 
 .map-credit {
     position: absolute;
@@ -197,9 +248,48 @@ body {
     color: #777d84;
     font-size: 9px;
     letter-spacing: 1px;
+    pointer-events: none;
 }
 
-/* Адаптация для небольших экранов */
+.sorted-mode .map-credit {
+    display: none;
+}
+
+/* Элементы управления */
+
+#district-select {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    color: #e5e7eb;
+    background: #252a31;
+    border: 1px solid #414852;
+    border-radius: 5px;
+    font-size: 13px;
+    outline: none;
+}
+
+#district-select:focus {
+    border-color: #8296ad;
+}
+
+.setting-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #e5e7eb;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.setting-label input {
+    accent-color: #8296ad;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+/* Адаптация */
 
 @media (max-width: 700px) {
     .topbar {
@@ -230,34 +320,7 @@ body {
     }
 
     .map-area {
+        height: 450px;
         min-height: 450px;
     }
-}
-#map {
-  width: 100%;
-  height: 100%;
-  min-height: 500px;
-}
-#district-select {
-    width: 100%;
-    margin-top: 8px;
-    padding: 10px;
-    color: #e5e7eb;
-    background: #252a31;
-    border: 1px solid #414852;
-    border-radius: 5px;
-    font-size: 13px;
-    outline: none;
-}
-
-#district-select:focus {
-    border-color: #8296ad;
-}
-#sorted-view {
-    display: none;
-    width: 100%;
-    height: 100%;
-    min-height: 500px;
-    overflow: auto;
-    background: #171c22;
 }
